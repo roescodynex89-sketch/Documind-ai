@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Backgrounds ---- */
+  --color-bg: #090B12;
+  --color-sidebar: #10131D;
+  --color-card: #151A27;
+  --color-elevated: #1B2232;
+
+  /* ---- Brand ---- */
+  --color-primary: #8B5CF6;
+  --color-primary-hover: #A78BFA;
+  --color-accent: #38BDF8;
+
+  /* ---- Text ---- */
+  --color-fg: #F8FAFC;
+  --color-fg-muted: #94A3B8;
+
+  /* ---- Border / states ---- */
+  --color-border: #283044;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #F43F5E;
+
+  /* ---- Radii ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* ---- Fonts ---- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+}
+
+/* ---- Base ---- */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+    color: var(--color-fg);
+  }
+}
+
+/* ---- shadcn CSS variables → map to our tokens ---- */
+@layer base {
+  :root {
+    --background: 222 33% 5%;          /* #090B12 */
+    --foreground: 210 40% 98%;         /* #F8FAFC */
+
+    --card: 222 27% 12%;               /* #151A27 */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 30% 10%;            /* #10131D */
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 258 90% 66%;            /* #8B5CF6 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 27% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 27% 12%;
+    --muted-foreground: 215 20% 65%;   /* #94A3B8 */
+
+    --accent: 199 89% 60%;             /* #38BDF8 */
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 350 89% 60%;        /* #F43F5E */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 27% 21%;             /* #283044 */
+    --input: 222 27% 21%;
+    --ring: 258 90% 66%;
+
+    --radius: 0.75rem;                 /* 12px */
+  }
+}
+
+/* ---- Utility helpers ---- */
+@layer utilities {
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-muted {
+    color: var(--color-fg-muted);
+  }
+  .surface-card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .surface-elevated {
+    background-color: var(--color-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ---- Scrollbar (subtle, matches palette) ---- */
+@layer base {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-bg); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--color-border) 70%, var(--color-primary) 30%);
+  }
+}
