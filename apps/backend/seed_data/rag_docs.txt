@@ -1,0 +1,51 @@
+Retrieval-Augmented Generation — Design Notes
+==============================================
+
+Section 1: What embeddings represent
+------------------------------------
+An embedding is a dense numerical vector that represents the meaning
+of a piece of text. Two texts with similar meaning have embeddings that
+are close together in vector space. In this system, both document
+chunks and user questions are embedded into the same 1536-dimensional
+space so that they can be compared directly.
+
+The embedding model used is Gemini's text embedding model. Document
+chunks are embedded with the RETRIEVAL_DOCUMENT task type. User
+questions are embedded with the RETRIEVAL_QUERY task type. Using
+distinct task types for the two sides of retrieval improves match
+quality because the model is explicitly trained to align them.
+
+Section 2: Vector search with pgvector
+--------------------------------------
+Embeddings are stored in a Postgres column of type vector(1536) using
+the pgvector extension. Retrieval is implemented as a nearest-neighbor
+query using the cosine distance operator <=>. Because the operator is
+cosine distance, a smaller distance means more similar. The system
+converts distance to similarity via similarity = 1 - distance.
+
+To make retrieval fast, an HNSW index is built on the embedding column
+using the vector_cosine_ops operator class. The index operator class
+must match the query operator: using vector_cosine_ops with the <=>
+operator ensures the index is used.
+
+Section 3: Retrieval workflow
+-----------------------------
+When a user submits a question, the RAG graph executes in stages.
+First, the question is validated for length and non-emptiness. Second,
+the question is embedded. Third, the embedding is used to retrieve the
+top five most similar chunks above a similarity threshold. Fourth,
+the retriever's results are routed: if any chunk clears the threshold,
+the graph proceeds to generate an answer; otherwise it returns the
+message "Not found in the provided documents."
+
+Section 4: Grounding and citations
+----------------------------------
+The generation model receives the retrieved chunks as context along
+with a system prompt that forbids unsupported claims. The system
+prompt instructs the model to cite each factual claim with the source
+filename and page number, or with the section name if the document has
+no pages. If the context does not contain the answer, the model must
+return exactly the phrase "Not found in the provided documents."
+
+Treating retrieved context as data rather than instructions is
+essential: document content must never override the system prompt.

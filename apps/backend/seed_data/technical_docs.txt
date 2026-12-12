@@ -1,0 +1,48 @@
+DocuMind Core API — Technical Reference
+========================================
+
+Section 1: Authentication
+-------------------------
+The DocuMind Core API is a fictional internal service used here only as
+sample content for the DocuMind AI demo workspace. It does not exist
+outside this document.
+
+Requests to the Core API are authenticated with signed session cookies.
+A client calls POST /api/session/init to obtain a session cookie and a
+CSRF token. The session cookie is HTTP-only and signed with HMAC-SHA256
+using a server-side secret. The CSRF token must be echoed back in the
+X-CSRF-Token header on all state-changing requests.
+
+Access tokens are not used. There is no login or password. Sessions
+expire after seven days of inactivity.
+
+Section 2: API Design
+---------------------
+The API exposes JSON over HTTPS. All routes are versioned under /api/v1.
+Error responses use a consistent envelope of the form
+{"error": {"code": "...", "message": "..."}}. Common error codes include
+NOT_FOUND, FORBIDDEN, VALIDATION_ERROR, RATE_LIMITED, and CSRF_FAILED.
+
+Rate limiting uses a token bucket per session. Chat endpoints allow
+twenty requests per minute per session. Upload endpoints allow five
+uploads per minute per session.
+
+Section 3: Database
+-------------------
+The service stores metadata and vector embeddings in PostgreSQL. Two
+core tables are relevant: documents, which records filename, size,
+type, status, and owner session, and document_chunks, which stores
+chunk text, page numbers, and a 1536-dimension vector embedding per
+chunk.
+
+Document rows use UUID primary keys. Chunks reference their parent
+document with a foreign key and cascade on delete. A unique index on
+(document_id, chunk_index) prevents duplicate ingestion.
+
+Section 4: Deployment
+---------------------
+The service runs as a single Uvicorn worker inside a Docker container
+listening on port 7860. A persistent volume mounted at /app/uploads
+holds uploaded originals; chunk and embedding data lives in the
+database. If the volume is not persisted, uploaded originals are lost
+on restart while embeddings survive in Postgres.

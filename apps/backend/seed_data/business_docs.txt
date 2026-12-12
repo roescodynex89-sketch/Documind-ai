@@ -1,0 +1,34 @@
+Northwind Applied AI — Company Overview
+========================================
+
+Section 1: What we do
+---------------------
+Northwind Applied AI is a fictional company used as sample content for
+the DocuMind AI demo. It designs and operates retrieval-augmented
+document assistants for organizations that need grounded, citeable
+answers over their own knowledge bases.
+
+Section 2: Services
+-------------------
+The company offers three services. First, a Document Ingestion service
+that parses PDF, DOCX, and TXT files, extracts text, splits it into
+chunks, and stores embeddings in a managed Postgres database. Second,
+a Grounded Chat service that answers questions over ingested documents
+with page-level citations and refuses to answer when the documents do
+not contain the requested information. Third, a Deployment service
+that packages the backend into a container for on-premises or private
+cloud deployment.
+
+Section 3: Target customers
+---------------------------
+The company focuses on three customer segments. Legal teams use the
+service to query contracts, policies, and case files. Engineering
+organizations use it to make internal design docs and runbooks easier
+to search. Compliance teams use it to verify that claims are
+supported by authoritative source documents.
+
+Section 4: Pricing
+------------------
+Pricing is usage-based. Customers pay per ingested document and per
+chat request. There is no per-seat license. Volume discounts are
+available above one million chunk embeddings per month.
