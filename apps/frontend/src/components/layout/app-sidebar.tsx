@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { Sparkles, Cpu } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
@@ -40,15 +41,28 @@ export function AppSidebar({ className, onNavigate }: AppSidebarProps) {
         <p className="px-2 pb-2 pt-1 font-mono text-[10px] uppercase tracking-wider text-muted">
           Workspace
         </p>
-        {WORKSPACE_NAV.map((item) => (
-          <SidebarLink
-            key={item.href}
-            href={item.href}
-            label={item.label}
-            icon={item.icon}
-            onNavigate={onNavigate}
-          />
-        ))}
+        <Suspense
+          fallback={
+            <div className="space-y-1">
+              {WORKSPACE_NAV.map((item) => (
+                <div
+                  key={item.href}
+                  className="h-9 w-full rounded-lg bg-elevated/40"
+                />
+              ))}
+            </div>
+          }
+        >
+          {WORKSPACE_NAV.map((item) => (
+            <SidebarLink
+              key={item.href}
+              href={item.href}
+              label={item.label}
+              icon={item.icon}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </Suspense>
       </nav>
 
       {/* Footer */}
