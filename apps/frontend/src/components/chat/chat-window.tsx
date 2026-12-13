@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { useSendChat } from "@/lib/api/queries";
+import { useConversation, useSendChat } from "@/lib/api/queries";
 import { ApiError } from "@/lib/api/client";
 import type { LocalMessage } from "@/types/chat";
 import type { SourceCitation } from "@/lib/api/types";
@@ -11,21 +11,48 @@ import { ChatInput } from "./chat-input";
 import { EmptyChatState } from "./empty-chat-state";
 import { DocumentSelector } from "./document-selector";
 
-const NOT_FOUND = "I couldn't find sufficient information in the available documents to answer this question.";
+const NOT_FOUND =
+  "I couldn't find sufficient information in the available documents to answer this question.";
 
 export function ChatWindow({
   onSourcesChange,
+  activeConversationId,
 }: {
   onSourcesChange?: (
     sources: SourceCitation[],
     retrieval?: { top_k: number; threshold: number; chunks_returned: number },
   ) => void;
+  activeConversationId?: string | null;
 }) {
   const [messages, setMessages] = useState<LocalMessage[]>([]);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [selectedDocs, setSelectedDocs] = useState<string[]>([]);
   const bottomRef = useRef<HTMLDivElement>(null);
   const sendMutation = useSendChat();
+
+  // Hydrate messages when an existing conversation is selected
+  const detail = useConversation(activeConversationId ?? undefined);
+  useEffect(() => {
+    if (!detail.data) return;
+    setConversationId(detail.data.id);
+    setMessages(
+      detail.data.messages.map((m) => ({
+        id: m.id,
+        role: m.role,
+        content: m.content,
+        sources: m.sources,
+        createdAt: m.created_at,
+        status: "done",
+      })),
+    );
+    const lastAssistant = [...detail.data.messages]
+      .reverse()
+      .find((m) => m.role === "assistant");
+    if (lastAssistant) {
+      onSourcesChange?.(lastAssistant.sources, undefined);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detail.data?.id]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });

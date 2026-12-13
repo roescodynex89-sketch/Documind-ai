@@ -123,3 +123,30 @@ export function useDeleteConversation() {
     },
   });
 }
+
+// ---------- Sources ----------
+export interface SourceChunk {
+  chunk_id: string;
+  chunk_index: number;
+  page_number: number | null;
+  page_end: number | null;
+  section: string | null;
+  content_preview: string;
+}
+
+export interface DocumentSourcesResponse {
+  document_id: string;
+  filename: string;
+  file_type: string;
+  total_chunks: number;
+  chunks: SourceChunk[];
+}
+
+export function useDocumentSources(documentId: string | undefined) {
+  return useQuery({
+    queryKey: ["sources", documentId],
+    queryFn: () =>
+      apiRequest<DocumentSourcesResponse>(`/api/v1/sources/${documentId}`),
+    enabled: !!documentId,
+  });
+}
