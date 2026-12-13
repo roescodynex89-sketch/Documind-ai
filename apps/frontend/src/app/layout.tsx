@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Providers } from "@/providers";
-import { Toaster } from "@/components/ui/sonner";
+// import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const inter = Inter({
@@ -45,7 +45,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-bg text-fg antialiased">
         <Providers>
           {children}
-          <Toaster
+          {/* <Toaster
             theme="dark"
             position="bottom-right"
             toastOptions={{
@@ -55,7 +55,7 @@ export default function RootLayout({
                 border: "1px solid #283044",
               },
             }}
-          />
+          /> */}
         </Providers>
       </body>
     </html>
