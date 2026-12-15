@@ -39,7 +39,7 @@ export function LandingHero() {
       >
         <motion.div {...item} className="flex justify-center">
           <StatusPill tone="accent" dot>
-            Shared Demo Workspace · No login required
+          No login required
           </StatusPill>
         </motion.div>
 

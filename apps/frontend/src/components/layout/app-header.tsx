@@ -41,10 +41,7 @@ export function AppHeader({ onOpenMobileNav }: AppHeaderProps) {
         </kbd>
       </div>
 
-      {/* Workspace badge */}
-      <StatusPill tone="accent" className="hidden sm:inline-flex">
-        Shared Demo
-      </StatusPill>
+      
     </header>
   );
 }

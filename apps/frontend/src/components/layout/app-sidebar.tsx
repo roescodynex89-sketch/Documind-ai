@@ -77,7 +77,7 @@ export function AppSidebar({ className, onNavigate }: AppSidebarProps) {
           </StatusPill>
         </div>
         <div className="flex items-center justify-between px-3">
-          <StatusPill tone="accent">Demo Workspace</StatusPill>
+          <StatusPill tone="accent"> Workspace</StatusPill>
           <span className="font-mono text-[10px] text-muted">v0.1.0</span>
         </div>
       </div>

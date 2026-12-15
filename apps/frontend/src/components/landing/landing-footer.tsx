@@ -67,10 +67,10 @@ export function LandingFooter() {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-6">
           <p className="font-mono text-[10px] text-muted">
-            © 2026 DocuMind AI · Portfolio demo
+            © 2026 DocuMind AI
           </p>
           <a
-            href={siteConfig.githubUrl}
+            href="https://github.com/roescodynex89-sketch"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-fg"
