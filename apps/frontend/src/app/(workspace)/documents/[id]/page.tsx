@@ -6,21 +6,15 @@ import { ArrowLeft } from "lucide-react";
 import { useDocument } from "@/lib/api/queries";
 import { QueryBoundary } from "@/components/shared/query-boundary";
 import { DocumentDetailsDialog } from "@/components/documents/document-details-dialog";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
-export default function DocumentDetailPage() {
+function DocumentDetailContent() {
   const params = useParams<{ id: string }>();
   const query = useDocument(params.id);
   const [open, setOpen] = useState(true);
 
   return (
-    <div className="space-y-4">
-      <Link
-        href="/documents"
-        className="inline-flex items-center gap-1 text-xs text-muted hover:text-fg"
-      >
-        <ArrowLeft className="h-3 w-3" /> Back to documents
-      </Link>
+    <>
       <QueryBoundary
         query={query}
         skeleton={<div className="surface-card h-48 animate-pulse" />}
@@ -46,6 +40,22 @@ export default function DocumentDetailPage() {
           </>
         )}
       </QueryBoundary>
+    </>
+  );
+}
+
+export default function DocumentDetailPage() {
+  return (
+    <div className="space-y-4">
+      <Link
+        href="/documents"
+        className="inline-flex items-center gap-1 text-xs text-muted hover:text-fg"
+      >
+        <ArrowLeft className="h-3 w-3" /> Back to documents
+      </Link>
+      <Suspense fallback={<div className="surface-card h-48 animate-pulse" />}>
+        <DocumentDetailContent />
+      </Suspense>
     </div>
   );
 }
